@@ -19,7 +19,7 @@ class CourseController extends Controller {
     
         
         
-        return $course;
+        return Course:: all();
     }
     public function destroy(Request $r, Course $course) {
         if ($r->user()->role !== 'admin') return response()->json(['message'=>'Forbidden'], 403);
