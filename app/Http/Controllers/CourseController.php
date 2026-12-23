@@ -9,58 +9,75 @@ class CourseController extends Controller
 {
     public function index()
     {
-        return response()->json(Course::latest()->paginate(10));
+        return response()->json(Course::latest()->get());
     }
 
     public function store(Request $request)
     {
         if ($request->user()->role !== 'admin') {
-            return response()->json(['message' => 'غير مصرح'], 403);
+            return response()->json(['message' => 'Unauthorized'], 403);
         }
 
         $data = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'price' => 'nullable|numeric',
             'image' => 'nullable|string',
-                                               'category_id' => 'nullable|exists:categories,id',
+            'price' => 'required|numeric|min:0',
+            'lessons' => 'nullable|array',
+            'category_id' => 'nullable|exists:categories,id',
+            'instructor' => 'nullable|string|max:255',
+            'rating' => 'nullable|numeric|min:0|max:5',
+            'category' => 'nullable|string|max:255',
+            'level' => 'nullable|string|max:255',
         ]);
 
-        return response()->json(Course::create($data), 201);
+        $course = Course::create($data);
+
+        return response()->json($course, 201);
     }
 
-    public function update(Request $request, Course $course)
+    public function show($id)
+    {
+        $course = Course::findOrFail($id);
+
+        return response()->json($course);
+    }
+
+    public function update(Request $request, $id)
     {
         if ($request->user()->role !== 'admin') {
-            return response()->json(['message' => 'غير مصرح'], 403);
+            return response()->json(['message' => 'Unauthorized'], 403);
         }
+
+        $course = Course::findOrFail($id);
 
         $data = $request->validate([
             'title' => 'sometimes|string|max:255',
             'description' => 'nullable|string',
-            'price' => 'nullable|numeric',
             'image' => 'nullable|string',
-                                               'category_id' => 'nullable|exists:categories,id',
+            'price' => 'sometimes|numeric|min:0',
+            'lessons' => 'nullable|array',
+            'category_id' => 'nullable|exists:categories,id',
+            'instructor' => 'nullable|string|max:255',
+            'rating' => 'nullable|numeric|min:0|max:5',
+            'category' => 'nullable|string|max:255',
+            'level' => 'nullable|string|max:255',
         ]);
 
         $course->update($data);
 
         return response()->json($course);
     }
-    
-    public function show(Course $course)
-    {
-        return response()->json($course);
-    }
 
-    public function destroy(Request $request, Course $course)
+    public function destroy(Request $request, $id)
     {
         if ($request->user()->role !== 'admin') {
-            return response()->json(['message' => 'غير مصرح'], 403);
+            return response()->json(['message' => 'Unauthorized'], 403);
         }
 
+        $course = Course::findOrFail($id);
         $course->delete();
 
-        return response()->json(['message' => 'تم الحذف']);
+        return response()->json(['message' => 'Course deleted']);
     }
 }
