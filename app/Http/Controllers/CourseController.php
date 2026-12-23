@@ -23,6 +23,7 @@ class CourseController extends Controller
             'description' => 'nullable|string',
             'price' => 'nullable|numeric',
             'image' => 'nullable|string',
+                                               'category_id' => 'nullable|exists:categories,id',
         ]);
 
         return response()->json(Course::create($data), 201);
@@ -39,6 +40,7 @@ class CourseController extends Controller
             'description' => 'nullable|string',
             'price' => 'nullable|numeric',
             'image' => 'nullable|string',
+                                               'category_id' => 'nullable|exists:categories,id',
         ]);
 
         $course->update($data);
