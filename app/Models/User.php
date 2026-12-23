@@ -34,4 +34,8 @@ class User extends Authenticatable
     public function enrollments()
     {
         return $this->hasMany(Enrollment::class);
+    }
+    public function attempts()
+    {
+        return $this->hasMany(Attempt::class);
     }}
