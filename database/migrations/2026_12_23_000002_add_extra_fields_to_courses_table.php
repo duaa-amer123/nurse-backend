@@ -9,19 +9,26 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('courses', function (Blueprint $table) {
-            $table->foreignId('category_id')->nullable()->constrained()->nullOnDelete();
-            $table->string('instructor')->nullable();
-            $table->decimal('rating', 3, 2)->default(0);
-            $table->string('category')->nullable();
-            $table->string('level')->nullable();
+            if (!Schema::hasColumn('courses', 'category_id')) {
+                $table->foreignId('category_id')->nullable()->constrained()->nullOnDelete();
+            }
+            if (!Schema::hasColumn('courses', 'instructor')) {
+                $table->string('instructor')->nullable();
+            }
+            if (!Schema::hasColumn('courses', 'rating')) {
+                $table->decimal('rating', 3, 2)->default(0);
+            }
+            if (!Schema::hasColumn('courses', 'category')) {
+                $table->string('category')->nullable();
+            }
+            if (!Schema::hasColumn('courses', 'level')) {
+                $table->string('level')->nullable();
+            }
         });
     }
 
     public function down(): void
     {
-        Schema::table('courses', function (Blueprint $table) {
-            $table->dropConstrainedForeignId('category_id');
-            $table->dropColumn(['instructor', 'rating', 'category', 'level']);
-        });
+        // لا نحذف الأعمدة لأن بعضها كان موجوداً أصلاً
     }
 };
