@@ -47,6 +47,11 @@ class CourseController extends Controller
 
         return response()->json($course);
     }
+    
+    public function show(Course $course)
+    {
+        return response()->json($course);
+    }
 
     public function destroy(Request $request, Course $course)
     {
