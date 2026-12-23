@@ -40,4 +40,19 @@ class EnrollmentController extends Controller
 
         return response()->json($enrollment->load('course'), 201);
     }
+    
+    public function update(Request $request, Enrollment $enrollment)
+    {
+        if ($request->user()->role !== 'admin') {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
+        $data = $request->validate([
+            'status' => 'required|in:pending,approved,rejected',
+        ]);
+
+        $enrollment->update($data);
+
+        return response()->json($enrollment);
+    }
 }
