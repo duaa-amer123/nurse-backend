@@ -19,7 +19,7 @@ class AuthController extends Controller
         $data['email'] = $data['email'] ?? $data['username'] . '@nurse.local';
         $user = new User();
         $user->forceFill($data + ['role' => 'student'])->save();
-        $user->refresh();
+        $user->save();
         return response()->json([
             'user' => $user,
             'token' => $user->createToken('mobile')->plainTextToken,
@@ -35,7 +35,6 @@ class AuthController extends Controller
         ]);
         $id = $data['username'] ?? $data['email'] ?? null;
         $user = User::where('username', $id)->orWhere('email', $id)->first();
-        if (! $user || ! Hash::check($data['password'], $user->password)) {
             throw ValidationException::withMessages([
                 'username' => ['بيانات الدخول غير صحيحة'],
             ]);
