@@ -35,6 +35,7 @@ class AuthController extends Controller
         ]);
         $id = $data['username'] ?? $data['email'] ?? null;
         $user = User::where('username', $id)->orWhere('email', $id)->first();
+        if (!$user || !\Illuminate\Support\Facades\Hash::check($data['password'], $user->password)) {
             throw ValidationException::withMessages([
                 'username' => ['بيانات الدخول غير صحيحة'],
             ]);
