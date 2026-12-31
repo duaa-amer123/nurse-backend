@@ -64,6 +64,7 @@ class AiController extends Controller
         );
 
         if ($response->failed()) {
+            \Log::error('Gemini failed', ['status' => $response->status(), 'body' => $response->body()]);
             return response()->json([
                 'message' => 'تعذر الاتصال بخدمة الذكاء الاصطناعي، حاول مرة أخرى',
             ], 502);
