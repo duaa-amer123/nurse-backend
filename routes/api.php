@@ -23,6 +23,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/change-password', [AuthController::class, 'changePassword']);
      Route::post('/ai/explain', [AiController::class, 'explain'])->middleware('throttle:5,1');
+      Route::post('/ai/chat', [AiController::class, 'chat'])->middleware('throttle:5,1');
     Route::post('/categories', [CategoryController::class, 'store']);
     Route::put('/categories/{category}', [CategoryController::class, 'update']);
     Route::delete('/categories/{category}', [CategoryController::class, 'destroy']);
